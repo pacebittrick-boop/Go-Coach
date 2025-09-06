@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CoachBox — Soccer Drills</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#0b6623"/>
+</head>
+<body>
+  <header>
+    <h1>CoachBox — Soccer Drills</h1>
+    <button id="installBtn" class="hidden">Install App</button>
+  </header>
+  <main id="app">
+    <nav id="positionNav">
+      <button data-pos="forwards" class="active">Forwards</button>
+      <button data-pos="midfielders">Midfielders</button>
+      <button data-pos="defenders">Defenders</button>
+      <button data-pos="goalkeepers">Goalkeepers</button>
+      <button data-pos="team">Team Drills</button>
+    </nav>
+
+    <section id="drillList"></section>
+
+    <section id="drillDetail" class="hidden">
+      <button id="backBtn">← Back</button>
+      <h2 id="drillTitle"></h2>
+      <div id="diagram" aria-hidden="true"></div>
+      <div id="instructions"></div>
+      <a id="youtubeLink" target="_blank" rel="noopener">Watch on YouTube</a>
+      <div class="coachControls">
+        <button id="saveDrill">Save to Playlist</button>
+      </div>
+    </section>
+
+    <aside id="playlist">
+      <h3>Coach Playlist</h3>
+      <ul id="playlistItems"></ul>
+      <button id="clearPlaylist">Clear</button>
+    </aside>
+  </main>
+
+  <footer>
+    <small>Offline-capable PWA demo • Sample drills only</small>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // register service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js').catch(function(err){
+        console.log('SW register failed', err);
+      });
+    }
+  </script>
+</body>
+</html>
